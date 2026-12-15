@@ -52,6 +52,7 @@ final class MemoTest extends TestCase
         ];
     }
 
+    #[\PHPUnit\Framework\Attributes\DataProvider('invalidMemos')]
     public function testInvalidMemoReportsTheRightField(array $override, string $field): void
     {
         $errors = memo_validate($this->validMemo($override));
