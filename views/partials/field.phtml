@@ -1,0 +1,25 @@
+<?php
+$kind = $kind ?? 'input';
+$error = $error ?? null;
+$base = 'block w-full p-2.5 text-sm rounded-lg border ';
+$input = $base . ($error
+    ? 'bg-red-50 border-red-500 text-red-900 focus:ring-red-500 focus:border-red-500'
+    : 'bg-gray-50 border-gray-300 text-gray-900 focus:ring-teal-500 focus:border-teal-500');
+?>
+<div class="mb-4">
+    <label for="<?= e($name) ?>" class="block mb-2 text-sm font-medium text-gray-900"><?= e($label) ?></label>
+    <?php if ($kind === 'textarea'): ?>
+        <textarea id="<?= e($name) ?>" name="<?= e($name) ?>" rows="5" class="<?= $input ?>"><?= e($value) ?></textarea>
+    <?php elseif ($kind === 'select'): ?>
+        <select id="<?= e($name) ?>" name="<?= e($name) ?>" class="<?= $input ?>">
+            <?php foreach ($options as $o): ?>
+                <option value="<?= e($o) ?>" <?= $o === $value ? 'selected' : '' ?>><?= e($o) ?></option>
+            <?php endforeach ?>
+        </select>
+    <?php else: ?>
+        <input type="text" id="<?= e($name) ?>" name="<?= e($name) ?>" value="<?= e($value) ?>" class="<?= $input ?>">
+    <?php endif ?>
+    <?php if ($error): ?>
+        <p class="mt-2 text-sm text-red-600"><?= e($error) ?></p>
+    <?php endif ?>
+</div>

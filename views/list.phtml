@@ -1,0 +1,22 @@
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+    <h1 class="text-2xl font-semibold">What the team has learned</h1>
+    <div class="flex flex-wrap gap-2">
+        <?php partial('button', ['label' => 'All', 'href' => '/', 'variant' => $active ? 'light' : 'primary']) ?>
+        <?php foreach (MEMO_TYPES as $t): ?>
+            <?php partial('button', ['label' => $t, 'href' => '/?type=' . $t, 'variant' => $active === $t ? 'primary' : 'light']) ?>
+        <?php endforeach ?>
+    </div>
+</div>
+
+<?php if (!$memos): ?>
+    <div class="p-8 text-center bg-white border border-gray-200 rounded-lg">
+        <p class="mb-4 text-gray-600">No memos here yet. Share the first fix or tip.</p>
+        <?php partial('button', ['label' => 'Write a memo', 'href' => '/memos/new']) ?>
+    </div>
+<?php else: ?>
+    <div class="grid gap-4 md:grid-cols-2">
+        <?php foreach ($memos as $memo): ?>
+            <?php partial('memo_card', ['memo' => $memo]) ?>
+        <?php endforeach ?>
+    </div>
+<?php endif ?>

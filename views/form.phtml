@@ -1,0 +1,12 @@
+<h1 class="mb-6 text-2xl font-semibold"><?= e($title) ?></h1>
+
+<form method="post" action="<?= e($action) ?>" class="p-6 bg-white border border-gray-200 rounded-lg shadow-sm">
+    <?php partial('field', ['name' => 'title', 'label' => 'Title', 'value' => $memo['title'], 'error' => $errors['title'] ?? null]) ?>
+    <?php partial('field', ['name' => 'type', 'label' => 'Type', 'kind' => 'select', 'options' => MEMO_TYPES, 'value' => $memo['type'], 'error' => $errors['type'] ?? null]) ?>
+    <?php partial('field', ['name' => 'author', 'label' => 'Your name', 'value' => $memo['author'], 'error' => $errors['author'] ?? null]) ?>
+    <?php partial('field', ['name' => 'content', 'label' => 'Content', 'kind' => 'textarea', 'value' => $memo['content'], 'error' => $errors['content'] ?? null]) ?>
+    <div class="flex gap-2">
+        <?php partial('button', ['label' => 'Save memo', 'submit' => true]) ?>
+        <?php partial('button', ['label' => 'Cancel', 'href' => '/', 'variant' => 'light']) ?>
+    </div>
+</form>

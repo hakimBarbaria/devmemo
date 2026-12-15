@@ -1,0 +1,39 @@
+<a href="/" class="text-sm text-teal-700 hover:underline">Back to all memos</a>
+
+<article class="mt-4 p-6 bg-white border border-gray-200 rounded-lg shadow-sm">
+    <div class="flex items-center gap-3 mb-3">
+        <?php partial('badge', ['type' => $memo['type']]) ?>
+        <span class="text-sm text-gray-500">by <?= e($memo['author']) ?> on <?= e(substr($memo['created_at'], 0, 10)) ?></span>
+    </div>
+    <h1 class="mb-4 text-2xl font-semibold"><?= e($memo['title']) ?></h1>
+    <div class="mb-6 text-gray-700 leading-relaxed"><?= nl2br(e($memo['content'])) ?></div>
+
+    <div class="flex flex-wrap items-center gap-2">
+        <form method="post" action="/memos/<?= (int)$memo['id'] ?>/like">
+            <?php partial('button', ['label' => 'Like (' . (int)$memo['likes'] . ')', 'submit' => true]) ?>
+        </form>
+        <?php partial('button', ['label' => 'Edit', 'href' => '/memos/' . (int)$memo['id'] . '/edit', 'variant' => 'light']) ?>
+        <form method="post" action="/memos/<?= (int)$memo['id'] ?>/delete" onsubmit="return confirm('Delete this memo and its comments?')">
+            <?php partial('button', ['label' => 'Delete', 'submit' => true, 'variant' => 'danger']) ?>
+        </form>
+    </div>
+</article>
+
+<section class="mt-8">
+    <h2 class="mb-4 text-lg font-semibold">Comments (<?= count($comments) ?>)</h2>
+    <?php if (!$comments): ?>
+        <p class="mb-4 text-gray-600">No comments yet. Add a follow-up or a better fix.</p>
+    <?php endif ?>
+    <?php foreach ($comments as $c): ?>
+        <div class="p-4 mb-3 bg-white border border-gray-200 rounded-lg">
+            <p class="mb-1 text-sm text-gray-500"><?= e($c['author']) ?> on <?= e(substr($c['created_at'], 0, 10)) ?></p>
+            <p class="text-gray-800"><?= nl2br(e($c['body'])) ?></p>
+        </div>
+    <?php endforeach ?>
+
+    <form method="post" action="/memos/<?= (int)$memo['id'] ?>/comments" class="p-4 mt-4 bg-white border border-gray-200 rounded-lg">
+        <?php partial('field', ['name' => 'author', 'label' => 'Your name', 'value' => $_POST['author'] ?? '', 'error' => $errors['author'] ?? null]) ?>
+        <?php partial('field', ['name' => 'body', 'label' => 'Comment', 'kind' => 'textarea', 'value' => $_POST['body'] ?? '', 'error' => $errors['body'] ?? null]) ?>
+        <?php partial('button', ['label' => 'Post comment', 'submit' => true]) ?>
+    </form>
+</section>

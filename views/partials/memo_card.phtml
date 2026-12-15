@@ -1,0 +1,9 @@
+<a href="/memos/<?= (int)$memo['id'] ?>" class="block p-5 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-50">
+    <div class="flex items-center justify-between mb-2">
+        <?php partial('badge', ['type' => $memo['type']]) ?>
+        <span class="text-sm text-gray-500"><?= e($memo['author']) ?></span>
+    </div>
+    <h2 class="mb-2 text-lg font-semibold tracking-tight"><?= e($memo['title']) ?></h2>
+    <p class="mb-3 text-sm text-gray-600"><?= e(mb_strimwidth($memo['content'], 0, 140, '...')) ?></p>
+    <p class="text-sm text-gray-500"><?= (int)$memo['likes'] ?> likes, <?= (int)$memo['comments_count'] ?> comments</p>
+</a>
