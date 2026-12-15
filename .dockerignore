@@ -1,0 +1,16 @@
+.git
+.github
+.gitignore
+.env
+.env.*
+vendor
+data
+tests
+k8s
+.phpunit.cache
+phpunit.xml
+composer.json
+composer.lock
+*.md
+Dockerfile
+docker-compose.yml

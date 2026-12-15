@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    image: hakimbarbaria/devmemo:latest
+    ports:
+      - "8000:8000"
+    environment:
+      DB_PATH: /data/app.sqlite
+    volumes:
+      - memo-data:/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  memo-data:
