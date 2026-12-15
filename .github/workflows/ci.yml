@@ -70,3 +70,42 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/devmemo:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/devmemo:${{ github.sha }}
+
+  deploy:
+    needs: build-and-push
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/devmemo:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create a kind cluster
+        uses: helm/kind-action@v1
+        with:
+          cluster_name: ci
+
+      - name: Point the manifest at the image built in this run
+        run: sed -i "s|image: .*|image: ${IMAGE}|" k8s/deployment.yaml
+
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl apply -f k8s/
+          kubectl rollout status deployment/devmemo --timeout=180s
+
+      - name: Smoke test
+        run: |
+          kubectl port-forward svc/devmemo 8000:80 &
+          PF_PID=$!
+          curl --fail --silent --retry 10 --retry-delay 2 --retry-connrefused http://localhost:8000/health
+          curl --fail --silent -X POST http://localhost:8000/api/memos \
+            -H "Content-Type: application/json" \
+            -d '{"title":"ci-smoke","content":"deployed from CI","type":"tip","author":"ci"}'
+          curl --fail --silent http://localhost:8000/api/memos | grep -q '"title":"ci-smoke"'
+          kill $PF_PID
+
+      - name: Show cluster state if something failed
+        if: failure()
+        run: |
+          kubectl get pods,svc,pvc
+          kubectl describe pod -l app=devmemo
+          kubectl logs deploy/devmemo || true
