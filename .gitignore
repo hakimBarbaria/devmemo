@@ -1,0 +1,17 @@
+data/
+*.sqlite
+
+vendor/
+
+.env
+.env.*
+
+.phpunit.cache/
+.phpunit.result.cache
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+*.log
