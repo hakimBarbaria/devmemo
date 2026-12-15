@@ -85,7 +85,8 @@ jobs:
           cluster_name: ci
 
       - name: Point the manifest at the image built in this run
-        run: sed -i "s|image: .*|image: ${IMAGE}|" k8s/deployment.yaml
+        run: |
+          sed -i "s|image: .*|image: ${IMAGE}|" k8s/deployment.yaml
 
       - name: Deploy to Kubernetes
         run: |
