@@ -17,7 +17,7 @@ final class MemoTest extends TestCase
 
     public static function tearDownAfterClass(): void
     {
-        @unlink(self::$dbFile);
+       
     }
 
     protected function setUp(): void

@@ -12,6 +12,12 @@ final class ObservabilityTest extends TestCase
         putenv('DB_PATH=' . sys_get_temp_dir() . '/devmemo_obs_' . uniqid() . '.sqlite');
     }
 
+    protected function setUp(): void
+    {
+        obs_table();
+        db()->exec('DELETE FROM metrics');
+    }
+
     public function testIdsAreCollapsedIntoOneRoute(): void
     {
         $this->assertSame('/memos/{id}', obs_route('/memos/42'));
