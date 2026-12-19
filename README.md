@@ -207,4 +207,3 @@ Limites connues :
 - Compiler Tailwind avec son outil en ligne de commande (Dockerfile multi-étapes) et héberger les fichiers CSS et JS soi-même, puis ajouter une CSP stricte.
 - Ajouter les utilisateurs, le login et la protection CSRF.
 - Utiliser un vrai SDK OpenTelemetry avec un collecteur pour le traçage.
-- Déployer sur un cluster dans le cloud (bonus).
